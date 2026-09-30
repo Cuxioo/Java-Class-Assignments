@@ -18,5 +18,13 @@ public class BankAccountTesting
         fundedAccount.withdrawMoney(100.00);
         System.out.println(fundedAccount.getBalance());
         System.out.println(fundedAccount);
+
+        fundedAccount.withdrawMoney(2000);
+        System.out.println(fundedAccount.getBalance());
+        System.out.println(defaultAccount.getBalance());
+        defaultAccount.addInterest();
+        System.out.println(defaultAccount.getBalance());
+
+        Weather.weatherMethod(62);
     }
 }

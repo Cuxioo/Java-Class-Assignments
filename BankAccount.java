@@ -1,5 +1,6 @@
 public class BankAccount 
-{
+{   
+    private final double interest = 0.035;
     private int acctNum;
     private String customerName;
     private double balance; 
@@ -35,12 +36,25 @@ public class BankAccount
 
     public void withdrawMoney(double money)
     {
-        this.balance -= money;
+        if(this.balance > money)
+        {
+            this.balance -= money;
+            System.out.println("Successfully withdrew $" + money + "!");
+        }
+        else
+        {
+            System.out.println("Cannot withdraw more money than your account balance!");
+        }
     }
 
     public double getBalance()
     {
         return this.balance;
+    }
+
+    public void addInterest()
+    {
+        this.balance = (this.balance * interest) + this.balance;
     }
 
     @Override 
